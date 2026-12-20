@@ -1,9 +1,9 @@
 cask "vorax-defender" do
   arch arm: "arm64", intel: "x64"
 
-  version "2.0.6"
-  sha256 arm:   "be866b3aef7b342b313e370b361b8accbc1708ac1e5d5333e9f656b99e5d98ea",
-         intel: "13f82cdc2e05b841e4e5e330f130674ca980b11530a42fd45ca910318da408bb"
+  version "2.0.7"
+  sha256 arm:   "6bef5be3d4c4b6bff1c48ffabde0b253a6b5fb3fb7cbd34d83c9b5eefc8d322f",
+         intel: "e7fd605c67a3708f64d0f72d8fb57d14401fccc9abe429155733760f3bf60537"
 
   url "https://www.vorax.com.br/defender/atualizacao/arquivos/Vorax-Defender-Security-Suite-#{version}-mac-#{arch}.dmg"
   name "Vorax Defender Security Suite"
