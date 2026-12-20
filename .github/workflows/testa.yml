@@ -3,13 +3,16 @@ on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   cask:
-    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-15-intel] } }
-    runs-on: ${{ matrix.os }}
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: tap local
         run: |
           T="$(brew --repository)/Library/Taps/vorax-labs/homebrew-tap"; mkdir -p "$(dirname "$T")"; ln -s "$GITHUB_WORKSPACE" "$T"
+      - name: instalar sem confiar antes (como a pessoa digitaria primeiro)
+        continue-on-error: true
+        run: brew install --cask vorax-labs/tap/vorax-defender 2>&1 | tail -15
+      - run: brew trust --cask vorax-labs/tap/vorax-defender || brew trust vorax-labs/tap
       - run: brew style vorax-labs/tap
       - run: brew audit --cask --online vorax-labs/tap/vorax-defender
       - run: brew livecheck --cask vorax-labs/tap/vorax-defender

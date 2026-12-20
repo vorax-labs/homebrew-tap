@@ -21,7 +21,7 @@ cask "vorax-defender" do
   end
 
   auto_updates true
-  depends_on macos: ">= :monterey"
+  depends_on macos: :monterey
 
   app "Vorax Defender Security Suite.app"
 
