@@ -1,0 +1,22 @@
+name: testa
+on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  cask:
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-15-intel] } }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: tap local
+        run: |
+          T="$(brew --repository)/Library/Taps/vorax-labs/homebrew-tap"; mkdir -p "$(dirname "$T")"; ln -s "$GITHUB_WORKSPACE" "$T"
+      - run: brew style vorax-labs/tap
+      - run: brew audit --cask --online vorax-labs/tap/vorax-defender
+      - run: brew livecheck --cask vorax-labs/tap/vorax-defender
+      - run: brew install --cask vorax-labs/tap/vorax-defender
+      - name: conferir
+        run: |
+          APP="/Applications/Vorax Defender Security Suite.app"
+          /usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$APP/Contents/Info.plist"
+          spctl -a -vv -t exec "$APP"
+      - run: brew uninstall --cask vorax-defender && test ! -e "/Applications/Vorax Defender Security Suite.app"
